@@ -1,0 +1,523 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Feliz Navidad, mi Pao 🎄</title>
+
+<style>
+
+/* CONFIGURACIÓN GENERAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: radial-gradient(circle, #F4A6C1, #702D4F 85%);
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Georgia, serif;
+    color: white;
+}
+
+/* PANTALLAS */
+
+.screen {
+    display: none;
+    width: 100%;
+    min-height: 100vh;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.screen.active {
+    display: flex;
+}
+
+.container {
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    padding: 20px;
+}
+
+/* TITULO */
+
+h1 {
+    color: #FFF1E8;
+    font-size: clamp(28px, 6vw, 45px);
+    text-shadow: 0 0 12px #FFB6C9;
+    margin-bottom: 20px;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from {
+        text-shadow: 0 0 8px #F08BAE;
+    }
+
+    to {
+        text-shadow: 0 0 25px #FFE0EA;
+    }
+}
+
+/* ESCENA NAVIDEÑA */
+
+.santa-scene {
+    position: relative;
+    width: 300px;
+    height: 330px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* IMAGEN */
+
+.santa {
+    width: 380px;
+    height: 420px;
+    position: relative;
+    z-index: 3;
+    animation: santaFloat 3s infinite ease-in-out;
+    filter: drop-shadow(0 0 20px rgba(255, 182, 201, .45));
+}
+
+.santa img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+@keyframes santaFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+/* ESTRELLAS DECORATIVAS */
+
+.star {
+    position: absolute;
+    color: #FFE0EA;
+    font-size: 28px;
+    animation: starGlow 1.5s infinite alternate;
+}
+
+.star1 {
+    top: 30px;
+    left: 15px;
+}
+
+.star2 {
+    top: 70px;
+    right: 10px;
+}
+
+.star3 {
+    top: 180px;
+    left: 5px;
+}
+
+.star4 {
+    top: 160px;
+    right: 5px;
+}
+
+@keyframes starGlow {
+    from {
+        opacity: .4;
+        transform: scale(.8);
+        text-shadow: 0 0 5px #F08BAE;
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.3);
+        text-shadow: 0 0 20px #FFE0EA;
+    }
+}
+
+/* MENSAJE PRINCIPAL */
+
+.message {
+    margin-top: 15px;
+    color: #FFF1F5;
+    font-size: 18px;
+    line-height: 1.6;
+    text-shadow: 0 0 8px rgba(255, 182, 201, .5);
+}
+
+.signature {
+    color: #FFE0EA;
+    margin-top: 12px;
+    font-style: italic;
+}
+
+/* BOTONES */
+
+button {
+    margin-top: 18px;
+    background: #C65383;
+    border: 2px solid #F5B8D0;
+    color: #FFF4F7;
+    padding: 12px 22px;
+    border-radius: 25px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: .3s;
+    box-shadow: 0 0 15px rgba(245, 184, 208, .5);
+}
+
+button:hover {
+    background: #D76B98;
+    transform: scale(1.08);
+    box-shadow: 0 0 18px rgba(245, 184, 208, .7);
+}
+
+/* NIEVE */
+
+.snow {
+    position: fixed;
+    top: -10px;
+    color: white;
+    z-index: 25;
+    animation: fall linear infinite;
+    pointer-events: none;
+    text-shadow: 0 0 5px white;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+/* SEGUNDA PANTALLA */
+
+#letterScreen {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle, #F4A6C1, #702D4F 90%);
+    z-index: 20;
+}
+
+/* CARTA */
+
+.letter {
+    width: min(90%, 550px);
+    background: linear-gradient(145deg, #FFF5F8, #F8DCE8);
+    color: #713B54;
+    padding: 35px 25px;
+    border-radius: 18px;
+    box-shadow: 0 0 25px rgba(255, 182, 201, .65),
+                0 0 55px rgba(215, 107, 152, .4);
+    border: 3px solid #F5B8D0;
+    animation: openLetter 1s ease;
+    position: relative;
+    z-index: 22;
+}
+
+@keyframes openLetter {
+    from {
+        opacity: 0;
+        transform: scale(.7) translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.letter h2 {
+    color: #C65383;
+    font-size: 19px;
+    margin-bottom: 17px;
+    text-shadow: 0 0 8px rgba(255, 182, 201, .5);
+}
+
+.letter p {
+    font-size: 15px;
+    line-height: 1.5;
+    min-height: 145px;
+    white-space: pre-wrap;
+    color: #713B54;
+}
+
+.letter .heart {
+    font-size: 35px;
+    margin-top: 15px;
+}
+
+/* BOTÓN REGRESAR */
+
+.close-btn {
+    background: #C65383;
+    border-color: #F5B8D0;
+}
+
+.close-btn:hover {
+    background: #D76B98;
+    box-shadow: 0 0 22px rgba(245, 184, 208, .8);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 480px) {
+
+    .santa-scene {
+        transform: scale(.9);
+        transform-origin: top center;
+        margin-bottom: -25px;
+    }
+
+    .message {
+        font-size: 15px;
+    }
+
+    .letter {
+        padding: 25px 18px;
+    }
+
+    .letter p {
+        font-size: 14px;
+    }
+}
+
+@media (max-height: 650px) {
+
+    .container {
+        transform: scale(.82);
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- PRIMERA PANTALLA -->
+
+<section id="mainScreen" class="screen active">
+
+    <div class="container">
+
+        <h1>🎄 ¡Feliz Navidad!🎄</h1>
+
+        <div class="santa-scene">
+
+            <!-- ESTRELLAS -->
+
+            <div class="star star1">✦</div>
+            <div class="star star2">✧</div>
+            <div class="star star3">✧</div>
+            <div class="star star4">✦</div>
+
+            <!-- IMAGEN -->
+
+            <div class="santa">
+                <img
+                    src="pao.png"
+                    alt="Ilustración de nuestras amigas"
+                >
+            </div>
+
+        </div>
+
+        <div class="message">
+
+            Mi Pao, espero que pases una feliz navidad<br>
+            Que estas fiestas esten llenas de alegrias,<br>
+            bendiciones y momentos inolvidable 💗<br>
+
+        </div>
+
+        <div class="signature">
+            Te quiero mucho mi Pao 💗
+        </div>
+
+        <button onclick="openLetter()">
+            🎁 Abrir mi regalo
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- SEGUNDA PANTALLA: CARTA -->
+
+<section id="letterScreen" class="screen">
+
+    <div class="letter">
+
+        <h2>💌 Un mensaje especial para ti</h2>
+
+        <p id="typedMessage"></p>
+
+        <div class="heart">
+            ❤️ ✨ ❤️
+        </div>
+
+        <button class="close-btn" onclick="closeLetter()">
+            🎄 Volver al inicio 🎄
+        </button>
+
+    </div>
+
+</section>
+
+
+<script>
+
+/* CREAR NIEVE ANIMADA */
+
+for (let i = 0; i < 70; i++) {
+
+    const snow = document.createElement("div");
+
+    snow.className = "snow";
+    snow.textContent = Math.random() > 0.5 ? "❄" : "❅";
+
+    snow.style.left = Math.random() * 100 + "vw";
+
+    snow.style.fontSize =
+        (Math.random() * 15 + 8) + "px";
+
+    snow.style.animationDuration =
+        (Math.random() * 5 + 5) + "s";
+
+    snow.style.animationDelay =
+        Math.random() * 5 + "s";
+
+    snow.style.opacity = Math.random();
+
+    document.body.appendChild(snow);
+
+}
+
+/* NIEVE CONSTANTE */
+
+function createSnow() {
+
+    const snow = document.createElement("div");
+
+    snow.className = "snow";
+    snow.textContent = Math.random() > 0.5 ? "❄" : "❅";
+
+    snow.style.left = Math.random() * 100 + "vw";
+
+    snow.style.fontSize =
+        (Math.random() * 15 + 10) + "px";
+
+    snow.style.animationDuration =
+        (Math.random() * 5 + 5) + "s";
+
+    snow.style.opacity =
+        Math.random() * 0.8 + 0.2;
+
+    document.body.appendChild(snow);
+
+    setTimeout(() => {
+        snow.remove();
+    }, 11000);
+
+}
+
+setInterval(createSnow, 180);
+
+
+/* MENSAJE NAVIDEÑO */
+
+const message =
+
+"Hola mi Pao, espero que estes pasando una feliz navidad al lado de tu familia y seres queridos ❤️\n" +
+
+"Espero que nuestra amistad dure muchos años mas, " +
+
+"gracias por ser parte de mi vida y por todos los momentos que hemos compartido. " +
+
+"Espero que en tu vida siempre hayan momentos de felicidad y muchas bendiciones, " +
+
+"sabes que siempre estare para ti cuando me necesites.\n\n" + 
+
+"Te quiero muchisimo mi Pao, ten una linda Navidad🎄✨";
+
+
+/* ABRIR CARTA */
+
+let typingInterval;
+
+function openLetter() {
+
+    document.getElementById("mainScreen")
+        .classList.remove("active");
+
+    document.getElementById("letterScreen")
+        .classList.add("active");
+
+    const textElement =
+        document.getElementById("typedMessage");
+
+    textElement.textContent = "";
+
+    let index = 0;
+
+    clearInterval(typingInterval);
+
+    typingInterval = setInterval(() => {
+
+        if (index < message.length) {
+
+            textElement.textContent +=
+                message.charAt(index);
+
+            index++;
+
+        } else {
+
+            clearInterval(typingInterval);
+
+        }
+
+    }, 55);
+
+}
+
+
+/* VOLVER A LA PRIMERA PANTALLA */
+
+function closeLetter() {
+
+    clearInterval(typingInterval);
+
+    document.getElementById("letterScreen")
+        .classList.remove("active");
+
+    document.getElementById("mainScreen")
+        .classList.add("active");
+
+}
+
+</script>
+
+</body>
+</html>
